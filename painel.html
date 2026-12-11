@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu painel · Divas Clinic</title>
+<meta name="description" content="Pontos de fidelidade Divas Club, seus agendamentos e a visão da empresária com a agenda das duas unidades e o Google Agenda conectado.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero compact">
+    <span class="petal-deco"></span>
+    <div class="wrap dash-top">
+      <div>
+        <span class="eyebrow rv" id="hello">Seu espaço</span>
+        <h1 class="rv" style="--d:1;margin-bottom:0" id="title">Olá, <em>diva.</em></h1>
+      </div>
+      <div class="tabs rv" style="--d:2" role="tablist">
+        <button role="tab" data-tab="cliente" aria-selected="true">Minha área</button>
+        <button role="tab" data-tab="empresaria" aria-selected="false">Visão da empresária</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:120px">
+    <div class="wrap">
+      <!-- CLIENTE -->
+      <div class="tabpanel on" id="tab-cliente">
+        <div class="dgrid">
+          <div class="card loyal c-7">
+            <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#B8925A"/><stop offset="1" stop-color="#F0DDB4"/></linearGradient></defs></svg>
+            <div class="loyal-in">
+              <div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="90"/><circle class="fg" id="ringFg" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="565.5"/></svg>
+                <div class="ring-txt"><b id="pts">0</b><small>pontos</small></div></div>
+              <div>
+                <span class="level" id="nivel">✦ Nível Rosé</span>
+                <h3 style="margin-top:16px">Divas Club</h3>
+                <p class="sub" style="margin-bottom:0">A cada R$ 1 em tratamentos, 1 ponto. Avaliações e indicações também valem.</p>
+                <div class="bar"><i id="bar"></i></div>
+                <p id="falta"></p>
+              </div>
+            </div>
+          </div>
+          <div class="card c-5">
+            <h3>Próximo momento</h3>
+            <p class="sub">Seus agendamentos confirmados</p>
+            <div id="proximos"></div>
+            <a class="link" href="agenda.html" style="margin-top:18px">Agendar outro <svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="card c-7">
+            <h3>Troque seus pontos</h3>
+            <p class="sub">Recompensas válidas nas duas unidades</p>
+            <div class="rewards" id="rewards"></div>
+          </div>
+          <div class="card c-5">
+            <h3>Extrato de pontos</h3>
+            <p class="sub">Últimas movimentações</p>
+            <ul class="list" id="extrato"></ul>
+          </div>
+          <div class="card c-6">
+            <h3>Histórico</h3>
+            <p class="sub">Tratamentos já realizados</p>
+            <div id="historico"></div>
+          </div>
+          <div class="card c-6">
+            <h3>Meus vales-presente</h3>
+            <p class="sub">Cartões que você montou</p>
+            <div id="vales"></div>
+            <a class="link" href="vale-presente.html" style="margin-top:18px">Montar novo vale <svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMPRESÁRIA -->
+      <div class="tabpanel" id="tab-empresaria">
+        <div class="dgrid">
+          <div class="kpis" id="kpis"></div>
+          <div class="card c-8">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+              <div><h3>Agenda das duas unidades</h3><p class="sub" style="margin:0">Tudo o que entra pelo site aparece aqui e no seu Google Agenda.</p></div>
+              <div class="day-nav"><button class="icon-btn" id="dPrev" aria-label="Dia anterior"><svg viewBox="0 0 24 24" class="ic"><path d="M15 6l-6 6 6 6"/></svg></button><b id="dLabel"></b><button class="icon-btn" id="dNext" aria-label="Próximo dia"><svg viewBox="0 0 24 24" class="ic"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            </div>
+            <div class="boards" id="boards"></div>
+          </div>
+          <div class="card gc-card c-4">
+            <div class="gc-head">
+              <div class="gc-logo"><svg viewBox="0 0 48 48" width="32" height="32"><path fill="#fff" d="M38 10H10v28h28z"/><path fill="#1E88E5" d="M25.7 20.1l1.3 1.8 1.9-1.4V30h2V17.5h-1.6zM22.5 23.4c.7-.6 1.2-1.6 1.2-2.6 0-2-1.8-3.7-4-3.7-1.9 0-3.5 1.2-3.9 2.9l2 .5c.2-.8 1-1.4 1.9-1.4 1.1 0 2 .8 2 1.7 0 1-.9 1.7-2 1.7h-1.2v2.1h1.2c1.3 0 2.4.9 2.4 2.1 0 1.1-1 2-2.3 2-1.1 0-2.1-.7-2.3-1.7l-2 .3c.3 2 2.2 3.4 4.3 3.4 2.4 0 4.3-1.8 4.3-4 0-1.3-.6-2.5-1.6-3.3z"/><path fill="#FBC02D" d="M38 48H10l-1-5 1-5h28l1 5z"/><path fill="#4CAF50" d="M38 38h10V10l-5-1-5 1z"/><path fill="#1E88E5" d="M38 10l1-5-1-5H5a5 5 0 0 0-5 5v33l5 1 5-1V10z"/><path fill="#E53935" d="M38 38v10l10-10z"/><path fill="#1565C0" d="M43 0h-5v10h10V5a5 5 0 0 0-5-5zM5 48h5V38H0v5a5 5 0 0 0 5 5z"/></svg></div>
+              <div><h3 style="font-size:24px">Google Agenda</h3><span class="gc-status" id="gcStatus"><i></i>Desconectado</span></div>
+            </div>
+            <p class="sub">Cada novo agendamento das duas unidades vira um evento no seu Google Agenda e uma notificação no seu celular.</p>
+            <button class="btn btn-sm" id="gcBtn" style="width:100%;margin-bottom:24px">Conectar Google Agenda</button>
+            <div class="phone"><div class="phone-screen" id="phone"></div></div>
+          </div>
+          <div class="card c-6">
+            <h3>Desempenho por unidade</h3>
+            <p class="sub">Últimos 30 dias (fictício)</p>
+            <ul class="list" id="perf"></ul>
+          </div>
+          <div class="card c-6">
+            <h3>Vales-presente vendidos</h3>
+            <p class="sub">Entram como receita antecipada</p>
+            <ul class="list" id="valesEmp"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, u8 = D.util, I = D.icons, U = db.unidades, user = D.auth.user() || { nome: 'Diva' };
+  document.getElementById('title').innerHTML = 'Olá, <em>' + u8.esc(user.nome) + '.</em>';
+
+  /* Abas */
+  function tab(t){
+    document.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab===t); });
+    document.querySelectorAll('.tabpanel').forEach(function(p){ p.classList.toggle('on', p.id==='tab-'+t); });
+    document.getElementById('hello').textContent = t==='cliente' ? 'Seu espaço' : 'Gestão · duas unidades';
+    if (t==='cliente') animRing();
+    history.replaceState(null, '', '#'+t);
+  }
+  document.querySelector('.tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab); });
+
+  /* ---------- CLIENTE ---------- */
+  var NIVEIS = [['Rosé',0],['Ouro',1500],['Diva',3000],['Diva Black',6000]];
+  function nivel(p){ var n = NIVEIS[0], prox = null; NIVEIS.forEach(function(x,i){ if (p>=x[1]) { n = x; prox = NIVEIS[i+1]||null; } }); return { n: n, prox: prox }; }
+  function animRing(){
+    var p = db.pontos(), nv = nivel(p), base = nv.n[1], alvo = nv.prox ? nv.prox[1] : p, k = nv.prox ? (p-base)/(alvo-base) : 1;
+    document.getElementById('nivel').textContent = '✦ Nível ' + nv.n[0];
+    document.getElementById('falta').textContent = nv.prox ? ('Faltam ' + (alvo-p).toLocaleString('pt-BR') + ' pontos para o nível ' + nv.prox[0] + ', com escalda-pés de cortesia em toda visita.') : 'Você está no nível máximo. Obrigada por ser Divas!';
+    var fg = document.getElementById('ringFg'), bar = document.getElementById('bar'), el = document.getElementById('pts');
+    fg.style.strokeDashoffset = 565.5; bar.style.width = 0;
+    setTimeout(function(){ fg.style.strokeDashoffset = 565.5 * (1 - Math.max(.04, k)); bar.style.width = Math.round(k*100)+'%'; }, 120);
+    var t0 = performance.now(); (function s(t){ var q = Math.min(1,(t-t0)/1800); q = 1-Math.pow(1-q,3); el.textContent = Math.round(p*q).toLocaleString('pt-BR'); if (q<1) requestAnimationFrame(s); })(t0);
+  }
+  var RECOMP = [[500,'Escalda-pés de pétalas','30 min de pausa antes de qualquer tratamento'],[900,'Drenagem Linfática Facial','Rosto desinchado e iluminado'],[1500,'Upgrade para pedras quentes','Em qualquer massagem de 60 min'],[3000,'Ritual Rosé completo','3 horas, com chá e espumante sem álcool']];
+  function rewards(){
+    var p = db.pontos();
+    document.getElementById('rewards').innerHTML = RECOMP.map(function(r,i){ var ok = p>=r[0]; return '<div class="reward"><span class="pts">'+r[0].toLocaleString('pt-BR')+'</span><div><b>'+r[1]+'</b><small>'+r[2]+'</small></div><button class="btn btn-sm '+(ok?'btn-gold':'btn-ghost')+'" data-r="'+i+'"'+(ok?'':' disabled')+'>'+(ok?'Resgatar':'Em breve')+'</button></div>'; }).join('');
+  }
+  document.getElementById('rewards').addEventListener('click', function(e){
+    var b = e.target.closest('[data-r]'); if (!b) return; var r = RECOMP[+b.dataset.r];
+    db.setPontos(db.pontos()-r[0]); db.addExtrato({ t: 'Resgate: '+r[1], p: -r[0], d: 'agora' });
+    var code = 'DC-' + Math.random().toString(36).slice(2,6).toUpperCase();
+    D.modal('<div class="ok-wrap"><div class="ok-ic">'+I.gift+'</div><span class="eyebrow">Resgate confirmado</span><h3 style="margin-top:12px">'+r[1]+'</h3><div class="det" style="text-align:center">Apresente o código na recepção<br><b style="font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--wine)">'+code+'</b></div><a class="btn" href="agenda.html">Agendar e usar agora</a></div>');
+    clienteAll();
+  });
+  function apptHtml(a){
+    var s = db.servico(a.servico), p = db.pro(a.pro), d = u8.parseYmd(a.data);
+    return '<div class="appt"><div class="dt"><b>'+d.getDate()+'</b><small>'+u8.MESES[d.getMonth()].slice(0,3)+'</small></div><div><h4>'+s.nome+'</h4><p>'+a.hora+' · '+p.nome.replace(/^Dra?\.\s*/,'')+' · '+U[a.u].nome+'</p></div><span class="pill'+(a.status==='concluido'?' done':'')+'">'+(a.status==='concluido'?'Realizado':'Confirmado')+'</span></div>';
+  }
+  function clienteAll(){
+    var hoje = u8.ymd(new Date()), ags = db.agendamentos().filter(function(a){ return a.cliente !== 'Recepção'; });
+    var fut = ags.filter(function(a){ return a.data >= hoje && a.status!=='concluido'; }).sort(function(a,b){ return (a.data+a.hora).localeCompare(b.data+b.hora); });
+    var pas = ags.filter(function(a){ return a.status==='concluido' || a.data < hoje; }).sort(function(a,b){ return (b.data+b.hora).localeCompare(a.data+a.hora); });
+    document.getElementById('proximos').innerHTML = fut.length ? fut.slice(0,3).map(apptHtml).join('') : '<div class="empty">Nenhum horário marcado ainda.</div>';
+    document.getElementById('historico').innerHTML = pas.length ? pas.slice(0,4).map(apptHtml).join('') : '<div class="empty">Seu histórico aparece aqui.</div>';
+    document.getElementById('extrato').innerHTML = db.extrato().slice(0,6).map(function(x){ return '<li><span>'+u8.esc(x.t)+'<br><small class="muted">'+x.d+'</small></span><span class="plus" style="'+(x.p<0?'color:#a2414b':'')+'">'+(x.p>0?'+':'')+x.p.toLocaleString('pt-BR')+'</span></li>'; }).join('');
+    var vs = db.vales();
+    document.getElementById('vales').innerHTML = vs.length ? vs.slice(0,3).map(function(v){ return '<div class="vale-mini"><div class="gcard t-'+v.estilo+'">'+(v.estilo==='petalas'?'<div class="g-bg" style="background-image:url(img/petalas.webp)"></div>':'')+'<div class="g-in" style="padding:10px 12px"><img class="g-logo" style="height:16px" src="img/'+(v.estilo==='rose'||v.estilo==='nude'?'logo.png':'logo-claro.png')+'" alt=""><div class="g-val" style="font-size:18px">'+u8.esc(v.titulo)+'</div></div></div><div><b style="font-weight:400;color:var(--wine)">Para '+u8.esc(v.para)+'</b><br><small class="muted">'+v.code+' · '+u8.esc(v.titulo)+'</small></div></div>'; }).join('') : '<div class="empty">Você ainda não montou nenhum vale-presente.</div>';
+    rewards();
+  }
+
+  /* ---------- EMPRESÁRIA ---------- */
+  var dia = new Date(); if (dia.getDay()===0) dia.setDate(dia.getDate()+1);
+  var SV = { facial: ['limpeza','microagulhamento','drenagem-facial','peeling'], corporal: ['drenagem','drenomodelagem','radiofrequencia','enzimas'], spa: ['pedras','relaxante','escalda'], ritual: ['ritual-rose','ritual-ouro'], noiva: ['noiva-essencial'] };
+  function eventos(uId, ds){
+    var u = U[uId], d = u8.parseYmd(ds), dow = d.getDay(); if (dow===0) return [];
+    var faixa = dow===6 ? u.sabado : u.semana, out = [];
+    db.prosDaUnidade(uId).forEach(function(p){
+      for (var m = faixa[0]*60; m < faixa[1]*60; m += 30){
+        var hh = u8.pad(Math.floor(m/60))+':'+u8.pad(m%60), h = u8.hash(p.id+ds+hh);
+        if (h % 10 <= 3) {
+          var cat = p.cats[h % p.cats.length], lista = SV[cat], s = db.servico(lista[h % lista.length]);
+          var dd = Math.min(s.dur, 120); if (m + dd > faixa[1]*60) break;
+          out.push({ hora: hh, s: s, p: p, cli: db.clientes[h % db.clientes.length], novo: false });
+          m += Math.ceil(dd/30)*30 - 30;
+        }
+      }
+    });
+    db.agendamentos().forEach(function(a){ if (a.u===uId && a.data===ds) out.push({ hora: a.hora, s: db.servico(a.servico), p: db.pro(a.pro), cli: a.cliente==='Você' ? (user.nome || 'Cliente') : a.cliente, novo: true }); });
+    return out.sort(function(a,b){ return a.hora.localeCompare(b.hora); });
+  }
+  function boards(){
+    var ds = u8.ymd(dia);
+    document.getElementById('dLabel').textContent = u8.dataLonga(ds).replace(/^./, function(c){return c.toUpperCase();});
+    var tot = 0, rec = 0;
+    document.getElementById('boards').innerHTML = ['pn','vl'].map(function(id){
+      var ev = eventos(id, ds); tot += ev.length; ev.forEach(function(e){ rec += e.s.preco; });
+      return '<div class="board"><div class="board-h"><b>'+U[id].nome+'</b><small>'+ev.length+' atendimentos</small></div><div class="board-b">'+
+        (ev.length ? ev.map(function(e){ return '<div class="slotrow"><time>'+e.hora+'</time><div class="evt'+(e.novo?' new':'')+'" style="--c:'+e.p.tom+'"><b>'+e.s.nome+(e.novo?' · <span style="color:var(--gold)">novo pelo site</span>':'')+'</b><small>'+u8.esc(e.cli)+' · '+e.p.nome.replace(/^Dra?\.\s*/,'')+' · '+u8.dur(e.s.dur)+'</small></div></div>'; }).join('') : '<div class="empty">Domingo: unidade fechada.</div>')+
+        '</div></div>';
+    }).join('');
+    return { tot: tot, rec: rec };
+  }
+  function kpis(){
+    var hoje = new Date(); if (hoje.getDay()===0) hoje.setDate(hoje.getDate()+1);
+    var hs = u8.ymd(hoje), a = eventos('pn', hs).length, b = eventos('vl', hs).length, sem = 0;
+    for (var i=0;i<7;i++){ var d = new Date(hoje); d.setDate(d.getDate()+i); var s = u8.ymd(d); eventos('pn', s).concat(eventos('vl', s)).forEach(function(e){ sem += e.s.preco; }); }
+    var k = [['Atendimentos hoje', a+b, 'Ponta Negra '+a+' · Vieiralves '+b, true], ['Receita prevista · 7 dias', u8.brl(sem), '↑ 12% vs. semana passada'], ['Ocupação média', '78%', 'Pico: sábado de manhã'], ['Avaliação Google', '5,0', '299 avaliações nas duas casas']];
+    document.getElementById('kpis').innerHTML = k.map(function(x){ return '<div class="kpi'+(x[3]?' dark':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'; }).join('');
+  }
+  var gIcoSm = '<svg viewBox="0 0 48 48" width="18" height="18"><path fill="#1E88E5" d="M38 10l1-5-1-5H5a5 5 0 0 0-5 5v33l5 1 5-1V10z"/><path fill="#4CAF50" d="M38 38h10V10l-5-1-5 1z"/><path fill="#FBC02D" d="M38 48H10l-1-5 1-5h28l1 5z"/><path fill="#E53935" d="M38 38v10l10-10z"/><path fill="#fff" d="M38 10H10v28h28z"/><path fill="#1565C0" d="M43 0h-5v10h10V5a5 5 0 0 0-5-5zM5 48h5V38H0v5a5 5 0 0 0 5 5z"/></svg>';
+  function phone(){
+    var on = D.store.get('gcal', false), now = new Date();
+    var st = document.getElementById('gcStatus'), b = document.getElementById('gcBtn');
+    st.className = 'gc-status' + (on?' on':''); st.innerHTML = '<i></i>' + (on ? 'Conectado (demonstração)' : 'Desconectado');
+    b.textContent = on ? 'Desconectar' : 'Conectar Google Agenda'; b.className = 'btn btn-sm ' + (on ? 'btn-ghost' : '');
+    var base = [
+      { t: 'Novo agendamento · Ponta Negra', d: 'Ritual Rosé com Camila · amanhã às 14:00 · Gabriela P.', quando: 'há 4 min' },
+      { t: 'Novo agendamento · Vieiralves', d: 'Microagulhamento com Renata · sexta às 10:30 · Isabela T.', quando: 'há 22 min' },
+      { t: 'Vale-presente vendido', d: 'R$ 400 · estilo Pétalas · para Helena', quando: 'há 1 h' },
+      { t: 'Novo agendamento · Ponta Negra', d: 'Dia da Noiva · Divas · sábado 08:00 · Fernanda C.', quando: 'há 2 h' }
+    ];
+    var ns = D.store.get('notifs', []).concat(base).slice(0, 4);
+    document.getElementById('phone').innerHTML = '<div class="clock">'+u8.pad(now.getHours())+':'+u8.pad(now.getMinutes())+'</div><div class="date">'+u8.DIAS[now.getDay()]+', '+now.getDate()+' de '+u8.MESES[now.getMonth()]+'</div>' +
+      (on ? ns.map(function(n,i){ return '<div class="notif" style="animation-delay:'+(i*.15)+'s"><span class="gi">'+gIcoSm+'</span><div><b>'+u8.esc(n.t)+'</b><span>'+u8.esc(n.d)+'</span><br><small>Google Agenda · '+n.quando+'</small></div></div>'; }).join('')
+          : '<div class="gc-off">Conecte para receber aqui cada novo agendamento das duas unidades.</div>');
+  }
+  document.getElementById('gcBtn').addEventListener('click', function(){
+    var on = !D.store.get('gcal', false);
+    if (on) { this.textContent = 'Conectando…'; var me = this; setTimeout(function(){ D.store.set('gcal', true); phone(); D.notify('Google Agenda conectado (demonstração)'); }, 900); }
+    else { D.store.set('gcal', false); phone(); D.notify('Google Agenda desconectado'); }
+  });
+  document.getElementById('dPrev').addEventListener('click', function(){ dia.setDate(dia.getDate()-1); boards(); });
+  document.getElementById('dNext').addEventListener('click', function(){ dia.setDate(dia.getDate()+1); boards(); });
+  function perf(){
+    document.getElementById('perf').innerHTML = [
+      ['Ponta Negra · atendimentos', '412'], ['Vieiralves · atendimentos', '268'], ['Ponta Negra · ticket médio', 'R$ 286'], ['Vieiralves · ticket médio', 'R$ 241'], ['Rituais vendidos (as duas)', '57'], ['Clientes novas pelo site', '94']
+    ].map(function(x){ return '<li><span>'+x[0]+'</span><b style="font-weight:400;color:var(--wine)">'+x[1]+'</b></li>'; }).join('');
+    var vs = db.vales().map(function(v){ return [v.titulo + ' · para ' + v.para, 'agora']; }).concat([['R$ 400 · para Helena', 'ontem'], ['Ritual Rosé · para Dona Célia', '2 dias'], ['R$ 250 · para Marina', '3 dias'], ['Dia de Diva · para Luiza', '5 dias']]).slice(0,5);
+    document.getElementById('valesEmp').innerHTML = vs.map(function(x){ return '<li><span>'+u8.esc(x[0])+'</span><small class="muted">'+x[1]+'</small></li>'; }).join('');
+  }
+
+  if (D.params.get('demo') === '1') D.store.set('gcal', true);
+  clienteAll(); kpis(); boards(); phone(); perf();
+  var t0 = location.hash.replace('#','') || (user.perfil==='empresaria' ? 'empresaria' : 'cliente');
+  tab(t0 === 'empresaria' ? 'empresaria' : 'cliente');
+})();
+</script>
+</body>
+</html>

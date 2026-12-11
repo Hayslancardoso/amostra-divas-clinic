@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrar · Divas Clinic · Spa de luxo feminino em Manaus</title>
+<meta name="description" content="Acesse sua área Divas Clinic: agende rituais de spa, acompanhe seus pontos de fidelidade e monte vales-presente.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<main class="login">
+  <div class="login-media">
+    <img src="img/peonias.webp" alt="Peônias rosadas em um vaso de vidro">
+    <div class="login-quote rv">
+      <p>Um refúgio para você voltar a ouvir o próprio silêncio.</p>
+      <small><span>★ 5,0 Ponta Negra · 193 avaliações</span><span>★ 5,0 Vieiralves · 106 avaliações</span></small>
+    </div>
+  </div>
+  <div class="login-side">
+    <div class="login-box">
+      <img class="logo rv" src="img/logo.png" alt="Divas Clinic" width="900" height="366">
+      <span class="eyebrow rv" style="--d:1">Área exclusiva</span>
+      <h1 class="rv" style="--d:2">Bem-vinda de <em>volta.</em></h1>
+      <p class="muted rv" style="--d:3">Entre para agendar seus rituais, ver seus pontos do Divas Club e presentear quem você ama.</p>
+
+      <form id="f" novalidate class="fade-in">
+        <div class="role" id="role">
+          <i></i>
+          <label class="on"><input type="radio" name="perfil" value="cliente" checked>Sou cliente</label>
+          <label><input type="radio" name="perfil" value="empresaria">Sou a empresária</label>
+        </div>
+        <div class="field" data-f="nome">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" autocomplete="name" placeholder="Como gostaria de ser chamada">
+          <span class="msg">Conte seu nome para personalizarmos sua experiência.</span>
+        </div>
+        <div class="field" data-f="email">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com">
+          <span class="msg">Digite um e-mail válido.</span>
+        </div>
+        <div class="field" data-f="senha">
+          <label for="senha">Senha</label>
+          <div class="pw"><input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"><button type="button" id="ver">Ver</button></div>
+          <span class="msg">A senha precisa ter pelo menos 6 caracteres.</span>
+        </div>
+        <button class="btn" type="submit">Entrar no spa <svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="login-note">Demonstração: qualquer nome, e-mail e senha funcionam. Nada é enviado, tudo fica só no seu navegador.</p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var D = window.Divas, f = document.getElementById('f');
+  if (D.auth.user()) { /* já logada: segue direto */ }
+  var role = document.getElementById('role');
+  role.addEventListener('change', function(e){
+    role.querySelectorAll('label').forEach(function(l){ l.classList.toggle('on', l.contains(e.target)); });
+    role.classList.toggle('emp', e.target.value === 'empresaria');
+  });
+  document.getElementById('ver').addEventListener('click', function(){
+    var s = document.getElementById('senha'); var v = s.type === 'password'; s.type = v ? 'text' : 'password'; this.textContent = v ? 'Ocultar' : 'Ver';
+  });
+  var regras = {
+    nome: function(v){ return v.trim().length >= 2; },
+    email: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+    senha: function(v){ return v.length >= 6; }
+  };
+  function check(n){ var el = f.querySelector('[data-f='+n+']'), v = f[n].value, ok = regras[n](v); el.classList.toggle('err', !ok); el.classList.toggle('ok', ok); return ok; }
+  Object.keys(regras).forEach(function(n){ f[n].addEventListener('blur', function(){ if (f[n].value) check(n); }); f[n].addEventListener('input', function(){ if (f.querySelector('[data-f='+n+']').classList.contains('err')) check(n); }); });
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = ['nome','email','senha'].map(check).every(Boolean);
+    if (!ok) { D.notify('Confira os campos destacados'); return; }
+    var perfil = f.querySelector('input[name=perfil]:checked').value;
+    D.auth.login({ nome: f.nome.value.trim().split(' ')[0], email: f.email.value.trim(), perfil: perfil, desde: Date.now() });
+    var next = D.params.get('next');
+    if (!next || /^(https?:)?\/\//i.test(next) || next.indexOf('login') === 0) next = perfil === 'empresaria' ? 'painel.html#empresaria' : 'index.html';
+    document.body.style.transition = 'opacity .8s'; document.body.style.opacity = 0;
+    setTimeout(function(){ location.href = next; }, 600);
+  });
+  D.reveal();
+})();
+</script>
+</body>
+</html>

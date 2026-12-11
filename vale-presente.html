@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vale-presente · Divas Clinic · Presenteie com uma pausa</title>
+<meta name="description" content="Monte um vale-presente Divas Clinic: escolha valor ou ritual, estilo do cartão e dedicatória, com pré-visualização ao vivo.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+@media print{ body *{visibility:hidden} .vp-stage,.vp-stage *{visibility:visible} .vp-stage{position:fixed;inset:0;background:#fff} .flip .gcard.verso{position:relative;transform:none;margin-top:20px} .flip-in{transform:none!important} }
+</style>
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero" style="padding-bottom:40px">
+    <span class="petal-deco"></span>
+    <div class="wrap">
+      <span class="eyebrow rv">Vale-presente</span>
+      <h1 class="rv" style="--d:1">Presenteie com uma <em>pausa.</em></h1>
+      <p class="lead rv" style="--d:2">Escolha o presente, o estilo do cartão e escreva sua dedicatória. A prévia ao lado muda enquanto você monta.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:130px">
+    <div class="wrap vp">
+      <div class="vp-preview rv">
+        <div class="vp-stage">
+          <div class="flip" id="flip"><div class="flip-in">
+            <div class="gcard" id="front">
+              <div class="g-bg" id="fbg"></div><span class="g-ring"></span><span class="g-ring r2"></span>
+              <div class="g-in">
+                <div class="g-top"><img class="g-logo" id="flogo" src="img/logo-claro.png" alt="Divas Clinic"><span class="g-tag">Vale-presente<br><span id="fun">Ponta Negra & Vieiralves</span></span></div>
+                <div class="g-val foil" id="fval">R$ 400</div>
+                <div class="g-for" id="ffor">Para Helena, com carinho de Rafael</div>
+                <div class="g-bot"><span id="fcode">DIVAS-0000-00</span><span>Válido por 6 meses</span></div>
+              </div>
+            </div>
+            <div class="gcard verso" id="back">
+              <div class="g-bg" id="bbg"></div><span class="g-ring"></span>
+              <div class="g-in">
+                <div class="g-msg" id="bmsg"></div>
+                <div class="g-sig" id="bsig"></div>
+                <div class="g-code"><span id="bcode"></span><span>divasclinic · Manaus</span></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="vp-tools">
+          <button class="btn btn-sm btn-ghost" id="virar">Ver verso com a mensagem</button>
+          <button class="btn btn-sm btn-ghost" id="imprimir">Imprimir cartão</button>
+        </div>
+      </div>
+
+      <form class="vp-form rv" style="--d:1" id="vf" novalidate>
+        <fieldset class="fset">
+          <legend>1 · O presente</legend>
+          <div class="opts" style="margin-bottom:14px">
+            <label class="opt"><input type="radio" name="tipo" value="valor" checked><span>Valor livre</span></label>
+            <label class="opt"><input type="radio" name="tipo" value="ritual"><span>Um ritual</span></label>
+          </div>
+          <div class="opts" id="valores"></div>
+          <div class="field" id="outroBox" style="margin-top:12px;display:none"><label for="outro">Outro valor (R$ 100 a R$ 3.000)</label><input id="outro" type="number" min="100" max="3000" step="10" value="300"></div>
+          <div class="opts" id="rituais" style="display:none"></div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>2 · Estilo do cartão</legend>
+          <div class="swatches" id="sw"></div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>3 · Dedicatória</legend>
+          <div class="grid2">
+            <div class="field"><label for="para">Para</label><input id="para" maxlength="28" value="Helena"></div>
+            <div class="field"><label for="de">De</label><input id="de" maxlength="28" value="Rafael"></div>
+          </div>
+          <div class="field" style="margin-top:16px"><label for="msg">Mensagem</label><textarea id="msg" maxlength="160">Para você desacelerar um pouquinho e lembrar o quanto merece cuidado. Feliz aniversário, meu amor.</textarea><span class="count" id="cnt"></span></div>
+        </fieldset>
+
+        <fieldset class="fset">
+          <legend>4 · Unidade e entrega</legend>
+          <div class="opts" style="margin-bottom:14px">
+            <label class="opt"><input type="radio" name="un" value="as duas" checked><span>Vale nas duas</span></label>
+            <label class="opt"><input type="radio" name="un" value="Ponta Negra"><span>Ponta Negra</span></label>
+            <label class="opt"><input type="radio" name="un" value="Vieiralves"><span>Vieiralves</span></label>
+          </div>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="ent" value="email" checked><span>E-mail na data escolhida</span></label>
+            <label class="opt"><input type="radio" name="ent" value="caixa"><span>Caixa de presente na recepção (+ R$ 25)</span></label>
+          </div>
+          <div class="field" id="dataBox" style="margin-top:14px"><label for="quando">Enviar em</label><input id="quando" type="date"></div>
+        </fieldset>
+
+        <div class="total-box">
+          <div><small class="muted" style="letter-spacing:.2em;text-transform:uppercase;font-size:11.5px">Total</small><br><b id="tot">R$ 400</b></div>
+          <button class="btn" type="submit">Finalizar presente <svg viewBox="0 0 24 24" class="ic"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:-14px">Demonstração: nenhum pagamento é feito e nada é enviado.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, u8 = D.util, I = D.icons;
+  var f = document.getElementById('vf');
+  var VALORES = [150, 250, 400, 600, 'outro'];
+  var RITS = ['ritual-rose','ritual-ouro','dia-de-diva','ritual-duas','pedras','noiva-divas'];
+  var ESTILOS = [['petalas','Pétalas'],['vinho','Vinho & ouro'],['rose','Rosé'],['nude','Nude'],['noite','Noite']];
+  var st = { tipo: 'valor', valor: 400, ritual: 'ritual-rose', estilo: 'petalas', code: 'DIVAS-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + Math.random().toString(36).slice(2,4).toUpperCase() };
+  var pr = D.params.get('ritual'); if (pr && db.servico(pr)) { st.tipo = 'ritual'; st.ritual = pr; f.tipo.value = 'ritual'; }
+
+  document.getElementById('valores').innerHTML = VALORES.map(function(v){ return '<label class="opt"><input type="radio" name="val" value="'+v+'"'+(v===st.valor?' checked':'')+'><span>'+(v==='outro'?'Outro':u8.brl(v))+'</span></label>'; }).join('');
+  document.getElementById('rituais').innerHTML = RITS.map(function(id){ var s = db.servico(id); return '<label class="opt"><input type="radio" name="rit" value="'+id+'"'+(id===st.ritual?' checked':'')+'><span>'+s.nome.replace('Dia da Noiva · ','Noiva ')+' · '+u8.brl(s.preco)+'</span></label>'; }).join('');
+  var swBg = { petalas: 'background-image:url(img/petalas.webp)', vinho: 'background:radial-gradient(circle at 80% 0%,#6B3242,#3a1620 70%)', rose: 'background:linear-gradient(135deg,#E7C4C0,#C98B8B)', nude: 'background:linear-gradient(160deg,#FFFCFA,#F3E6DF)', noite: 'background:linear-gradient(160deg,#2F121B,#4A1F2C)' };
+  document.getElementById('sw').innerHTML = ESTILOS.map(function(e){ return '<label class="sw"><input type="radio" name="estilo" value="'+e[0]+'"'+(e[0]===st.estilo?' checked':'')+'><i style="'+swBg[e[0]]+'"></i><small>'+e[1]+'</small></label>'; }).join('');
+  var dt = new Date(); dt.setDate(dt.getDate()+3); document.getElementById('quando').value = u8.ymd(dt);
+
+  function valorAtual(){ if (st.tipo==='ritual') return db.servico(st.ritual).preco; if (st.valor==='outro') { var v = Math.max(100, Math.min(3000, +document.getElementById('outro').value || 0)); return Math.round(v/10)*10; } return st.valor; }
+  function titulo(){ return st.tipo==='ritual' ? db.servico(st.ritual).nome.replace('Dia da Noiva · ','Noiva ') : u8.brl(valorAtual()); }
+
+  function render(){
+    st.tipo = f.tipo.value; var vv = f.querySelector('input[name=val]:checked'); st.valor = vv ? (vv.value==='outro'?'outro':+vv.value) : 400;
+    var rr = f.querySelector('input[name=rit]:checked'); st.ritual = rr ? rr.value : st.ritual;
+    st.estilo = f.querySelector('input[name=estilo]:checked').value;
+    document.getElementById('valores').style.display = st.tipo==='valor' ? 'flex' : 'none';
+    document.getElementById('outroBox').style.display = st.tipo==='valor' && st.valor==='outro' ? 'grid' : 'none';
+    document.getElementById('rituais').style.display = st.tipo==='ritual' ? 'flex' : 'none';
+    var para = f.para.value.trim() || 'alguém especial', de = f.de.value.trim(), msg = f.msg.value.trim();
+    ['front','back'].forEach(function(id){ document.getElementById(id).className = 'gcard t-' + st.estilo + (id==='back'?' verso':''); });
+    var light = st.estilo==='rose' || st.estilo==='nude';
+    document.getElementById('flogo').src = light ? 'img/logo.png' : 'img/logo-claro.png';
+    var bg = st.estilo==='petalas' ? 'url(img/petalas.webp)' : 'none';
+    document.getElementById('fbg').style.backgroundImage = bg; document.getElementById('bbg').style.backgroundImage = bg;
+    var fv = document.getElementById('fval'); fv.textContent = titulo(); fv.style.fontSize = st.tipo==='ritual' ? 'clamp(24px,3.2vw,44px)' : '';
+    document.getElementById('ffor').textContent = 'Para ' + para + (de ? ', com carinho de ' + de : '');
+    document.getElementById('fcode').textContent = st.code; document.getElementById('bcode').textContent = st.code;
+    var un = f.un.value; document.getElementById('fun').textContent = un==='as duas' ? 'Ponta Negra & Vieiralves' : 'Unidade ' + un;
+    document.getElementById('bmsg').textContent = msg ? '“' + msg + '”' : '“Uma pausa só sua.”';
+    document.getElementById('bsig').textContent = de ? '— ' + de : '— com carinho';
+    document.getElementById('cnt').textContent = (f.msg.value.length) + '/160';
+    document.getElementById('dataBox').style.display = f.ent.value==='email' ? 'grid' : 'none';
+    var tot = valorAtual() + (f.ent.value==='caixa' ? 25 : 0);
+    document.getElementById('tot').textContent = u8.brl(tot);
+    return tot;
+  }
+  f.addEventListener('input', render); f.addEventListener('change', render);
+
+  var flip = document.getElementById('flip'), virar = document.getElementById('virar');
+  virar.addEventListener('click', function(){ flip.classList.toggle('back'); virar.textContent = flip.classList.contains('back') ? 'Ver frente do cartão' : 'Ver verso com a mensagem'; });
+  f.msg.addEventListener('focus', function(){ if (!flip.classList.contains('back')) virar.click(); });
+  f.para.addEventListener('focus', function(){ if (flip.classList.contains('back')) virar.click(); });
+  document.getElementById('imprimir').addEventListener('click', function(){ window.print(); });
+
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!f.para.value.trim()) { f.para.closest('.field').classList.add('err'); D.notify('Diga para quem é o presente'); f.para.focus(); return; }
+    var tot = render();
+    db.addVale({ code: st.code, titulo: titulo(), para: f.para.value.trim(), de: f.de.value.trim(), estilo: st.estilo, total: tot, criado: Date.now() });
+    db.setPontos(db.pontos() + Math.round(tot/2)); db.addExtrato({ t: 'Vale-presente para ' + f.para.value.trim(), p: Math.round(tot/2), d: 'agora' });
+    var front = document.getElementById('front').outerHTML.replace('id="front"','').replace(/ id="[^"]+"/g,'');
+    var m = D.modal('<div class="ok-wrap"><span class="eyebrow">Presente pronto</span><h3 style="margin:12px 0 22px">Que lindo <em>gesto.</em></h3><div style="max-width:380px;margin:0 auto 24px">'+front+'</div>'+
+      '<div class="det">Código <b style="font-weight:400;color:var(--wine)">'+st.code+'</b><br>'+(f.ent.value==='email' ? ('E-mail para '+u8.esc(f.para.value.trim())+' em '+u8.dataLonga(f.quando.value)) : 'Caixa de presente pronta para retirada na recepção')+'<br><span class="muted">+'+Math.round(tot/2)+' pontos no seu Divas Club · demonstração, nada foi cobrado.</span></div>'+
+      '<div class="ok-actions"><a class="btn" href="painel.html">Ver no meu painel</a><button class="btn btn-ghost" data-close>Montar outro</button></div></div>');
+    st.code = 'DIVAS-' + Math.random().toString(36).slice(2,6).toUpperCase() + '-' + Math.random().toString(36).slice(2,4).toUpperCase();
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

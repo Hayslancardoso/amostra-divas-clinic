@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agendar · Divas Clinic · Ponta Negra e Vieiralves</title>
+<meta name="description" content="Escolha o tratamento, a profissional, o dia e o horário na unidade Ponta Negra ou Vieiralves. Confirme e salve no Google Agenda.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero compact">
+    <span class="petal-deco"></span>
+    <div class="wrap">
+      <span class="eyebrow rv">Agenda · <span style="white-space:nowrap">unidade <span data-u="nome"></span></span></span>
+      <h1 class="rv" style="--d:1">Reserve seu <em>momento.</em></h1>
+      <p class="lead rv" style="--d:2">Quatro passos tranquilos. A agenda mostra só as profissionais e horários da unidade escolhida no topo da página.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:120px">
+    <div class="wrap">
+      <div class="ag-steps" id="steps">
+        <span data-s="1" class="on"><i>1</i>Tratamento</span><span data-s="2"><i>2</i>Profissional</span><span data-s="3"><i>3</i>Dia</span><span data-s="4"><i>4</i>Horário</span>
+      </div>
+      <div class="ag">
+        <div>
+          <div class="ag-block rv">
+            <h3>1. O que vamos cuidar hoje?</h3>
+            <p>Filtre por categoria e escolha um tratamento ou ritual.</p>
+            <div class="filters" id="catF" style="margin-bottom:20px"></div>
+            <div class="svc-pick" id="svcPick"></div>
+          </div>
+          <div class="ag-block rv">
+            <h3>2. Com quem?</h3>
+            <p>Profissionais da unidade <b data-u="nome" style="font-weight:400;color:var(--wine)"></b> que fazem este tratamento.</p>
+            <div class="pro-pick" id="proPick"></div>
+          </div>
+          <div class="ag-block rv">
+            <div class="cal-head"><button class="icon-btn" id="prev" aria-label="Mês anterior"><svg viewBox="0 0 24 24" class="ic"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mes"></b><button class="icon-btn" id="next" aria-label="Próximo mês"><svg viewBox="0 0 24 24" class="ic"><path d="M9 6l6 6-6 6"/></svg></button></div>
+            <div class="cal" id="cal"></div>
+          </div>
+          <div class="ag-block rv">
+            <h3>4. Escolha o horário</h3>
+            <p id="slotInfo">Selecione um dia para ver os horários livres.</p>
+            <div class="slots" id="slots"></div>
+          </div>
+        </div>
+        <aside class="ag-side rv" style="--d:1">
+          <div class="side-img"><img id="sideImg" src="img/tulipas-toalhas.webp" alt=""></div>
+          <div class="side-in">
+            <span class="eyebrow" style="color:var(--gold-2)">Seu agendamento</span>
+            <h3 id="sumTitle" style="margin-top:10px">Escolha um tratamento</h3>
+            <ul class="ag-sum">
+              <li><span>Unidade</span><b data-u="nome"></b></li>
+              <li><span>Profissional</span><b id="sPro">—</b></li>
+              <li><span>Data</span><b id="sData">—</b></li>
+              <li><span>Horário</span><b id="sHora">—</b></li>
+              <li><span>Duração</span><b id="sDur">—</b></li>
+              <li class="tot"><span>Valor</span><b id="sVal">—</b></li>
+            </ul>
+            <button class="btn btn-gold" id="confirmar" disabled>Confirmar agendamento</button>
+            <p class="note">Ganhe 1 ponto Divas Club por real investido.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, u8 = D.util, I = D.icons;
+  var st = { cat: 'todos', servico: D.params.get('servico') || null, pro: null, data: null, hora: null, mes: new Date() };
+  st.mes.setDate(1);
+  if (st.servico && !db.servico(st.servico)) st.servico = null;
+  var gIco = '<svg class="gcal-ico" viewBox="0 0 48 48"><path fill="#fff" d="M38 10H10v28h28z"/><path fill="#1E88E5" d="M25.7 20.1l1.3 1.8 1.9-1.4V30h2V17.5h-1.6zM22.5 23.4c.7-.6 1.2-1.6 1.2-2.6 0-2-1.8-3.7-4-3.7-1.9 0-3.5 1.2-3.9 2.9l2 .5c.2-.8 1-1.4 1.9-1.4 1.1 0 2 .8 2 1.7 0 1-.9 1.7-2 1.7h-1.2v2.1h1.2c1.3 0 2.4.9 2.4 2.1 0 1.1-1 2-2.3 2-1.1 0-2.1-.7-2.3-1.7l-2 .3c.3 2 2.2 3.4 4.3 3.4 2.4 0 4.3-1.8 4.3-4 0-1.3-.6-2.5-1.6-3.3z"/><path fill="#FBC02D" d="M38 48H10l-1-5 1-5h28l1 5z"/><path fill="#4CAF50" d="M38 38h10V10l-5-1-5 1z"/><path fill="#1E88E5" d="M38 10l1-5-1-5H5a5 5 0 0 0-5 5v33l5 1 5-1V10z"/><path fill="#E53935" d="M38 38v10l10-10z"/><path fill="#1565C0" d="M43 0h-5v10h10V5a5 5 0 0 0-5-5zM5 48h5V38H0v5a5 5 0 0 0 5 5z"/></svg>';
+
+  function svcList(){
+    var cats = ['todos','facial','corporal','spa','ritual','noiva'];
+    document.getElementById('catF').innerHTML = cats.map(function(c){ return '<button class="chip" data-cat="'+c+'" aria-pressed="'+(st.cat===c)+'">'+(c==='todos'?'Todos':db.catNomes[c])+'</button>'; }).join('');
+    document.getElementById('svcPick').innerHTML = db.servicos.filter(function(s){ return st.cat==='todos' || s.cat===st.cat; }).map(function(s){
+      return '<button data-s="'+s.id+'" aria-pressed="'+(st.servico===s.id)+'"><img src="img/'+s.img+'" alt=""><span><b>'+s.nome+'</b><small>'+u8.dur(s.dur)+' · '+db.catNomes[s.cat]+'</small></span><em>'+u8.brl(s.preco)+'</em></button>';
+    }).join('');
+  }
+  function proList(){
+    var el = document.getElementById('proPick');
+    if (!st.servico) { el.innerHTML = '<div class="slot-empty" style="grid-column:1/-1">Escolha um tratamento primeiro.</div>'; return; }
+    var s = db.servico(st.servico), pros = db.prosDaUnidade(D.unidade.atual(), s.cat);
+    if (st.pro && !pros.some(function(p){ return p.id===st.pro; })) st.pro = null;
+    if (!st.pro && pros.length) st.pro = pros[0].id;
+    el.innerHTML = pros.map(function(p){ return '<button data-p="'+p.id+'" aria-pressed="'+(st.pro===p.id)+'"><span class="avatar" style="--c:'+p.tom+'">'+u8.iniciais(p.nome)+'</span><b>'+p.nome+'</b><small>'+p.cargo+'</small></button>'; }).join('') ||
+      '<div class="slot-empty" style="grid-column:1/-1">Nenhuma profissional desta unidade faz este tratamento. Troque a unidade no topo.</div>';
+  }
+  function cal(){
+    var m = st.mes, y = m.getFullYear(), mo = m.getMonth(), hoje = new Date(); hoje.setHours(0,0,0,0);
+    document.getElementById('mes').textContent = u8.MESES[mo] + ' ' + y;
+    var first = new Date(y, mo, 1).getDay(), dias = new Date(y, mo+1, 0).getDate(), lim = new Date(hoje); lim.setDate(lim.getDate()+90);
+    var h = ['dom','seg','ter','qua','qui','sex','sáb'].map(function(d){ return '<span class="dow">'+d+'</span>'; }).join('');
+    for (var i=0;i<first;i++) h += '<span></span>';
+    for (var d=1; d<=dias; d++){
+      var dt = new Date(y, mo, d), ds = u8.ymd(dt), off = dt < hoje || dt.getDay()===0 || dt > lim;
+      h += '<button data-d="'+ds+'"'+(off?' disabled':'')+' class="'+(dt.getTime()===hoje.getTime()?'today':'')+'" aria-pressed="'+(st.data===ds)+'">'+d+'</button>';
+    }
+    document.getElementById('cal').innerHTML = h;
+    var now = new Date(); now.setDate(1); now.setHours(0,0,0,0);
+    document.getElementById('prev').disabled = m <= now;
+  }
+  function slots(){
+    var el = document.getElementById('slots'), info = document.getElementById('slotInfo');
+    if (!st.servico || !st.pro || !st.data) { el.innerHTML = ''; info.textContent = 'Selecione tratamento, profissional e dia para ver os horários livres.'; return; }
+    var s = db.servico(st.servico), hs = D.agenda.horarios(D.unidade.atual(), st.pro, st.data, s.dur);
+    info.textContent = u8.dataLonga(st.data).replace(/^./, function(c){return c.toUpperCase();}) + ' · ' + hs.filter(function(x){return x.livre;}).length + ' horários livres com ' + db.pro(st.pro).nome.replace(/^Dra?\.\s*/,'');
+    if (st.hora && !hs.some(function(x){ return x.hora===st.hora && x.livre; })) st.hora = null;
+    el.innerHTML = hs.length ? hs.map(function(x){ return '<button data-h="'+x.hora+'"'+(x.livre?'':' disabled')+' aria-pressed="'+(st.hora===x.hora)+'">'+x.hora+'</button>'; }).join('') : '<div class="slot-empty" style="grid-column:1/-1">Fechado neste dia.</div>';
+  }
+  function resumo(){
+    var s = st.servico && db.servico(st.servico);
+    document.getElementById('sumTitle').textContent = s ? s.nome : 'Escolha um tratamento';
+    document.getElementById('sideImg').src = 'img/' + (s ? s.img : 'tulipas-toalhas.webp');
+    document.getElementById('sPro').textContent = st.pro ? db.pro(st.pro).nome : '—';
+    document.getElementById('sData').textContent = st.data ? u8.dataLonga(st.data) : '—';
+    document.getElementById('sHora').textContent = st.hora || '—';
+    document.getElementById('sDur').textContent = s ? u8.dur(s.dur) : '—';
+    document.getElementById('sVal').textContent = s ? u8.brl(s.preco) : '—';
+    document.getElementById('confirmar').disabled = !(s && st.pro && st.data && st.hora);
+    var passo = !s ? 1 : !st.pro ? 2 : !st.data ? 3 : 4;
+    document.querySelectorAll('#steps span').forEach(function(e){ var n = +e.dataset.s; e.classList.toggle('on', n===passo); e.classList.toggle('done', n<passo || (n===4 && st.hora)); });
+  }
+  function all(){ svcList(); proList(); cal(); slots(); resumo(); }
+
+  document.getElementById('catF').addEventListener('click', function(e){ var b = e.target.closest('[data-cat]'); if (!b) return; st.cat = b.dataset.cat; svcList(); });
+  document.getElementById('svcPick').addEventListener('click', function(e){ var b = e.target.closest('[data-s]'); if (!b) return; st.servico = b.dataset.s; st.hora = null; svcList(); proList(); slots(); resumo(); });
+  document.getElementById('proPick').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if (!b) return; st.pro = b.dataset.p; st.hora = null; proList(); slots(); resumo(); });
+  document.getElementById('cal').addEventListener('click', function(e){ var b = e.target.closest('[data-d]'); if (!b || b.disabled) return; st.data = b.dataset.d; st.hora = null; cal(); slots(); resumo(); });
+  document.getElementById('slots').addEventListener('click', function(e){ var b = e.target.closest('[data-h]'); if (!b || b.disabled) return; st.hora = b.dataset.h; slots(); resumo(); });
+  document.getElementById('prev').addEventListener('click', function(){ st.mes.setMonth(st.mes.getMonth()-1); cal(); });
+  document.getElementById('next').addEventListener('click', function(){ st.mes.setMonth(st.mes.getMonth()+1); cal(); });
+  document.addEventListener('unidade', function(){ st.hora = null; proList(); slots(); resumo(); });
+
+  document.getElementById('confirmar').addEventListener('click', function(){
+    var ag = D.agenda.criar({ servico: st.servico, pro: st.pro, u: D.unidade.atual(), data: st.data, hora: st.hora, cliente: (D.auth.user()||{}).nome || 'Você' });
+    var s = db.servico(ag.servico), p = db.pro(ag.pro), u = db.unidades[ag.u];
+    db.setPontos(db.pontos() + s.preco); db.addExtrato({ t: s.nome + ' (agendado)', p: s.preco, d: 'agora' });
+    var m = D.modal('<div class="ok-wrap"><div class="ok-ic">'+I.check+'</div><span class="eyebrow">Confirmado</span><h3 style="margin-top:12px">Te esperamos, <em>'+u8.esc((D.auth.user()||{}).nome||'')+'</em>.</h3>'+
+      '<div class="det"><b style="font-weight:400;color:var(--wine)">'+s.nome+'</b><br>'+u8.dataLonga(ag.data)+' às '+ag.hora+' · '+u8.dur(s.dur)+'<br>Com '+p.nome+' · unidade '+u.nome+'<br><span class="muted">'+u.endereco+'</span></div>'+
+      '<div class="ok-actions"><a class="btn gcal-btn" target="_blank" rel="noopener" href="'+D.agenda.gcalUrl(ag)+'">'+gIco+' Adicionar ao Google Agenda</a>'+
+      '<button class="btn btn-ghost" id="ics">'+I.cal+' Baixar arquivo .ics</button><a class="btn" href="painel.html">Ver no meu painel</a></div>'+
+      '<p class="muted" style="font-size:13px;margin-top:16px">+'+s.preco+' pontos no Divas Club. Agendamento demonstrativo, nada foi enviado à clínica.</p></div>');
+    m.el.querySelector('#ics').addEventListener('click', function(){ D.agenda.baixarIcs(ag); });
+    st.hora = null; slots(); resumo();
+  });
+
+  all();
+  // pré-seleção para demonstração/print
+  if (!st.servico) { st.servico = 'pedras'; st.cat = 'spa'; }
+  var d = new Date(); d.setDate(d.getDate()+2); while (d.getDay()===0) d.setDate(d.getDate()+1);
+  st.data = u8.ymd(d); if (d.getMonth() !== st.mes.getMonth()) { st.mes = new Date(d.getFullYear(), d.getMonth(), 1); }
+  all();
+})();
+</script>
+</body>
+</html>

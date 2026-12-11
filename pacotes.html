@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rituais de spa & Dia da Noiva · Divas Clinic Manaus</title>
+<meta name="description" content="Ritual Rosé, Pedras & Ouro, Dia de Diva, Ritual a Duas e pacotes de Dia da Noiva com madrinhas na Divas Clinic, em Manaus.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero">
+    <span class="petal-deco"></span>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow rv">Rituais & Dia da Noiva</span>
+        <h1 class="rv" style="--d:1">Experiências para <em>lembrar.</em></h1>
+        <p class="lead rv" style="--d:2">Rituais de várias horas que unem massagem, pele e pausa. E um Dia da Noiva pensado minuto a minuto, para você chegar ao altar descansada e radiante.</p>
+        <div class="rv" style="--d:3;display:flex;gap:12px;flex-wrap:wrap;margin-top:34px"><a class="btn" href="#rituais">Rituais de spa</a><a class="btn btn-ghost" href="#noiva">Dia da Noiva</a></div>
+      </div>
+      <div class="phero-img rv-img rv" style="--d:2"><img src="img/velas.webp" alt="Velas acesas em ambiente de spa"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rituais" style="padding-top:60px">
+    <div class="wrap pk-list" id="pk"></div>
+  </section>
+
+  <section class="sec bg-wine" id="noiva">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow rv" style="color:var(--gold-2)">Dia da Noiva</span><h2 class="rv" style="--d:1">O dia mais bonito começa <em>em paz.</em></h2></div>
+        <p class="lead rv" style="--d:2">Lounge reservado, café da manhã, ritual relaxante, pele preparada e espumante. A equipe cuida do relógio para você só viver o momento.</p>
+      </div>
+      <div class="bride" id="bride"></div>
+      <div class="timeline rv" style="--d:1">
+        <div><b>07h30</b><span>Chegada, café da manhã e playlist escolhida por você</span></div>
+        <div><b>08h00</b><span>Escalda-pés de pétalas e massagem relaxante</span></div>
+        <div><b>09h30</b><span>Limpeza de pele express e máscara de rosas</span></div>
+        <div><b>11h00</b><span>Drenagem facial e hidratação dos lábios</span></div>
+        <div><b>12h30</b><span>Almoço leve no lounge com as madrinhas</span></div>
+        <div><b>14h00</b><span>Making of, espumante e saída rumo ao grande dia</span></div>
+      </div>
+      <div class="center rv" style="margin-top:70px"><button class="btn btn-gold" id="orc">Solicitar orçamento para noivas</button></div>
+    </div>
+  </section>
+
+  <section class="sec-sm">
+    <div class="wrap gift-teaser">
+      <div class="rv"><span class="eyebrow">Presente perfeito</span><h2 style="margin:22px 0 20px">Dê um ritual de <em>presente.</em></h2><p class="lead">Qualquer ritual pode virar vale-presente, com cartão personalizado e dedicatória.</p><p style="margin-top:30px"><a class="btn" href="vale-presente.html?ritual=ritual-rose">Montar vale-presente</a></p></div>
+      <div class="phero-img rv-img rv" style="--d:1;aspect-ratio:5/4;border-radius:var(--r-lg)"><img src="img/peonias.webp" alt="Peônias cor-de-rosa"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, u8 = D.util, I = D.icons;
+  var RIT = [
+    { id: 'ritual-rose', tag: 'Mais pedido', passos: [['Escalda-pés de pétalas','Água morna, sais de rosas e massagem nos pés'],['Esfoliação corporal','Açúcar demerara e óleo de amêndoas'],['Massagem com pedras quentes','Basalto aquecido por todo o corpo'],['Máscara facial de rosas','Com drenagem e hidratação profunda'],['Chá & espumante sem álcool','Pausa no lounge antes de voltar ao mundo']] },
+    { id: 'ritual-ouro', tag: 'Assinatura', passos: [['Banho de vapor aromático','Eucalipto e laranja-doce'],['Pedras quentes & óleo dourado','Óleo com partículas de ouro cosmético'],['Drenagem linfática facial','Contorno definido e olhar descansado'],['Chá de hibisco','Servido com frutas da estação']] },
+    { id: 'dia-de-diva', tag: '5 horas', passos: [['Café da manhã ou almoço leve','Cardápio pensado por nutricionista'],['Ritual Rosé completo','Todas as etapas do nosso ritual assinatura'],['Limpeza de pele','Com peeling diamante'],['Mãos e pés de spa','Parafina morna e hidratação']] },
+    { id: 'ritual-duas', tag: 'Para dividir', passos: [['Sala dupla reservada','Para mãe e filha, irmãs ou amigas'],['Massagem relaxante lado a lado','60 minutos, com aromaterapia'],['Máscara facial e escalda-pés','Ao mesmo tempo, no mesmo ritmo'],['Mesa de chá para duas','Petit fours e espumante sem álcool']] }
+  ];
+  var IMGS = { 'ritual-rose': 'banho-flores.webp', 'ritual-ouro': 'hero-pedras.webp', 'dia-de-diva': 'tulipas-toalhas.webp', 'ritual-duas': 'toalhas-enroladas.webp' };
+  document.getElementById('pk').innerHTML = RIT.map(function(r){
+    var s = db.servico(r.id);
+    return '<article class="pk" id="'+r.id+'"><div class="pk-media rv-img rv"><img src="img/'+IMGS[r.id]+'" alt="'+s.nome+'" loading="lazy"><span class="tag">'+r.tag+'</span></div>'+
+      '<div><span class="eyebrow rv">'+u8.dur(s.dur)+' de cuidado</span><h3 class="rv" style="--d:1">'+s.nome+'</h3><p class="lead rv" style="--d:2">'+s.desc+'</p>'+
+      '<ol class="steps-list rv" style="--d:3">'+r.passos.map(function(p){ return '<li><b>'+p[0]+'</b><span>'+p[1]+'</span></li>'; }).join('')+'</ol>'+
+      '<div class="pk-foot rv" style="--d:4"><div class="pk-price">'+u8.brl(s.preco)+'<small>'+(r.id==='ritual-duas'?'valor para as duas':'por pessoa')+'</small></div><a class="btn" href="agenda.html?servico='+r.id+'">Reservar ritual</a><a class="link" href="vale-presente.html?ritual='+r.id+'">Dar de presente</a></div></div></article>';
+  }).join('');
+
+  var NOIVA = [
+    { id: 'noiva-essencial', inc: ['Escalda-pés e massagem relaxante','Limpeza de pele express','Café da manhã no lounge','Espumante e playlist da noiva'] },
+    { id: 'noiva-divas', star: true, inc: ['Tudo do Essencial','Massagem com pedras quentes','Máscara de rosas e drenagem facial','Almoço leve e making of','Pré-noiva: 2 sessões de pele antes do dia'] },
+    { id: 'noiva-madrinhas', inc: ['Dia Divas completo para a noiva','Ritual relaxante para até 4 madrinhas ou mãe','Lounge exclusivo o dia inteiro','Mesa de brunch e espumante','Kit de toalhas bordadas de lembrança'] }
+  ];
+  document.getElementById('bride').innerHTML = NOIVA.map(function(n, i){
+    var s = db.servico(n.id);
+    return '<article class="bride-card rv'+(n.star?' star':'')+'" style="--d:'+i+'">'+(n.star?'<span class="ribbon">Escolha das noivas</span>':'')+'<small>'+u8.dur(s.dur)+'</small><h3>'+s.nome.replace('Dia da Noiva · ','')+'</h3><div class="p">'+u8.brl(s.preco)+'</div><p style="font-size:15px;opacity:.8">'+s.desc+'</p><ul>'+n.inc.map(function(x){ return '<li>'+I.check+'<span>'+x+'</span></li>'; }).join('')+'</ul><a class="btn '+(n.star?'':'btn-light')+'" href="agenda.html?servico='+n.id+'">Reservar data</a></article>';
+  }).join('');
+
+  document.getElementById('orc').addEventListener('click', function(){
+    var m = D.modal('<span class="eyebrow">Dia da Noiva</span><h3 style="font-size:34px;margin:12px 0 8px">Conte sobre o <em>grande dia.</em></h3><p class="muted" style="margin-bottom:22px">A recepção responde com uma proposta personalizada. Demonstração: nada é enviado.</p>'+
+      '<form class="form-card" id="fo"><div class="grid2"><div class="field"><label>Seu nome</label><input required value="'+u8.esc((D.auth.user()||{}).nome||'')+'"></div><div class="field"><label>Data do casamento</label><input type="date" required></div></div>'+
+      '<div class="grid2"><div class="field"><label>Unidade</label><select><option>Ponta Negra</option><option>Vieiralves</option></select></div><div class="field"><label>Madrinhas</label><select><option>Só a noiva</option><option>1 a 2</option><option>3 a 4</option><option>5 ou mais</option></select></div></div>'+
+      '<div class="field"><label>Algum desejo especial?</label><textarea placeholder="Ex.: quero chegar às 7h, minha mãe vai junto…"></textarea></div><button class="btn">Enviar pedido (simulado)</button></form>');
+    m.el.querySelector('#fo').addEventListener('submit', function(e){ e.preventDefault(); m.close(); D.notify('Pedido recebido! A recepção retornaria em até 2 horas (demonstração).'); });
+  });
+  if (location.hash) { setTimeout(function(){ var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }, 50); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tratamentos · Divas Clinic · Estética, massagem e spa em Manaus</title>
+<meta name="description" content="Limpeza de pele, microagulhamento, peelings, drenagem, radiofrequência, carboxiterapia e massagem com pedras quentes nas unidades Ponta Negra e Vieiralves.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero">
+    <span class="petal-deco"></span>
+    <div class="wrap phero-grid">
+      <div>
+        <span class="eyebrow rv">Tratamentos</span>
+        <h1 class="rv" style="--d:1">Resultado com <em>delicadeza.</em></h1>
+        <p class="lead rv" style="--d:2">Protocolos faciais e corporais conduzidos por biomédicas e esteticistas, sempre com um momento de spa antes e depois. Avaliação inicial cortesia na primeira visita.</p>
+      </div>
+      <div class="phero-img rv-img rv" style="--d:2"><img src="img/mascara-facial.webp" alt="Aplicação de máscara facial"></div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:clamp(90px,10vw,150px)">
+    <div class="wrap">
+      <div class="filters rv" id="filters"></div>
+      <div class="svc-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec-sm bg-nude">
+    <div class="wrap">
+      <div class="sec-head center" style="margin-bottom:50px"><span class="eyebrow rv">Sua primeira visita</span><h2 class="rv" style="--d:1">Como é estar <em>aqui.</em></h2></div>
+      <div class="values light">
+        <div class="rv"><svg viewBox="0 0 24 24" class="ic" style="width:30px;height:30px;color:var(--gold)"><path d="M6 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M9 3c0 1.5 1 1.5 1 3M13 3c0 1.5 1 1.5 1 3"/></svg><b class="serif" style="color:var(--wine)">Chá de boas-vindas</b><p class="muted">Hibisco gelado ou chá de camomila no lounge enquanto preenchemos sua ficha com calma.</p></div>
+        <div class="rv" style="--d:1"><svg viewBox="0 0 24 24" class="ic" style="width:30px;height:30px;color:var(--gold)"><circle cx="12" cy="12" r="9"/><path d="M8 13c1 1.5 2.3 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/></svg><b class="serif" style="color:var(--wine)">Avaliação sem pressa</b><p class="muted">Análise da pele ou do corpo e um plano honesto, só com o que faz sentido para você.</p></div>
+        <div class="rv" style="--d:2"><svg viewBox="0 0 24 24" class="ic" style="width:30px;height:30px;color:var(--gold)"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><b class="serif" style="color:var(--wine)">Ritual de entrada</b><p class="muted">Escalda-pés de pétalas e toalha morna antes de qualquer procedimento.</p></div>
+        <div class="rv" style="--d:3"><svg viewBox="0 0 24 24" class="ic" style="width:30px;height:30px;color:var(--gold)"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><b class="serif" style="color:var(--wine)">Cuidado depois</b><p class="muted">Orientações por escrito e mensagem da recepção no dia seguinte para saber como você está.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, u8 = D.util, I = D.icons;
+  var cats = ['todos','facial','corporal','spa','ritual','noiva'];
+  var cur = (location.hash || '').replace('#','');
+  if (cats.indexOf(cur) < 0) cur = 'todos';
+  document.getElementById('filters').innerHTML = cats.map(function(c){ return '<button class="chip" data-c="'+c+'" aria-pressed="'+(c===cur)+'">'+(c==='todos'?'Todos':db.catNomes[c])+'</button>'; }).join('');
+  document.getElementById('grid').innerHTML = db.servicos.map(function(s, i){
+    var pac = s.cat==='ritual' || s.cat==='noiva';
+    return '<article class="svc rv" data-cat="'+s.cat+'" style="--d:'+(i%3)+'"><div class="svc-img"><img src="img/'+s.img+'" alt="'+s.nome+'" loading="lazy"></div><div class="svc-body"><small>'+db.catNomes[s.cat]+'</small><h3>'+s.nome+'</h3><p>'+s.desc+'</p>'+
+      '<div class="svc-meta"><span>'+I.clock+u8.dur(s.dur)+'</span><b>'+u8.brl(s.preco)+'</b></div>'+
+      '<div style="display:flex;gap:10px;margin-top:20px"><a class="btn btn-sm" style="flex:1" href="agenda.html?servico='+s.id+'">Agendar</a>'+(pac?'<a class="btn btn-sm btn-ghost" href="pacotes.html#'+(s.cat==='noiva'?'noiva':s.id)+'">Detalhes</a>':'')+'</div></div></article>';
+  }).join('');
+  function filtra(c){
+    cur = c;
+    document.querySelectorAll('#filters .chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.c===c); });
+    document.querySelectorAll('#grid .svc').forEach(function(el){ el.classList.toggle('hide', c!=='todos' && el.dataset.cat!==c); });
+    D.reveal();
+  }
+  document.getElementById('filters').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (b) { filtra(b.dataset.c); history.replaceState(null,'','#'+b.dataset.c); } });
+  filtra(cur);
+})();
+</script>
+</body>
+</html>

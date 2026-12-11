@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contato · Divas Clinic · Ponta Negra e Vieiralves, Manaus</title>
+<meta name="description" content="Endereços, horários e contato das unidades Ponta Negra e Vieiralves da Divas Clinic, em Manaus/AM.">
+<meta name="theme-color" content="#4A1F2C">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <section class="phero" style="padding-bottom:50px">
+    <span class="petal-deco"></span>
+    <div class="wrap">
+      <span class="eyebrow rv">Contato</span>
+      <h1 class="rv" style="--d:1">Venha nos <em>visitar.</em></h1>
+      <p class="lead rv" style="--d:2">Duas casas em Manaus, estacionamento no local e uma recepção que adora conversar. Escolha a unidade mais perto de você.</p>
+    </div>
+  </section>
+
+  <section style="padding-bottom:110px">
+    <div class="wrap contact" id="contact"></div>
+  </section>
+
+  <section class="sec-sm bg-nude">
+    <div class="wrap gift-teaser" style="align-items:start">
+      <div>
+        <span class="eyebrow rv">Mensagem</span>
+        <h2 class="rv" style="--d:1;margin:22px 0 18px">Ficou alguma <em>dúvida?</em></h2>
+        <p class="lead rv" style="--d:2">Escreva para a recepção. Respondemos em até 2 horas no horário de atendimento.</p>
+        <div class="rv" style="--d:3;margin-top:30px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-chat>Conversa rápida</button><a class="btn btn-ghost" href="agenda.html">Agendar direto</a></div>
+      </div>
+      <form class="form-card card rv" style="--d:1" id="fc" novalidate>
+        <div class="grid2"><div class="field"><label for="cn">Nome</label><input id="cn" required></div><div class="field"><label for="ce">E-mail</label><input id="ce" type="email" required></div></div>
+        <div class="field"><label for="cu">Unidade</label><select id="cu"><option value="pn">Ponta Negra</option><option value="vl">Vieiralves</option></select></div>
+        <div class="field"><label for="cm">Mensagem</label><textarea id="cm" placeholder="Quero saber mais sobre o Ritual Rosé…"></textarea></div>
+        <button class="btn">Enviar mensagem (simulado)</button>
+        <small class="muted" style="text-align:center">Demonstração: nada é enviado.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="site-footer"></footer>
+
+<script>
+(function(){
+  var D = window.Divas, db = D.db, I = D.icons, U = db.unidades;
+  function mapa(seed){
+    var r = seed==='pn' ? ['M-20 260 C120 220 200 300 340 240 S560 180 720 230','M120 -20 L260 420','M420 -20 C400 120 460 260 440 420','M-20 120 L720 80'] : ['M-20 180 L720 220','M200 -20 L240 420','M480 -20 L430 420','M-20 330 C200 300 420 360 720 320'];
+    return '<svg viewBox="0 0 700 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="700" height="440" fill="#F1E3DB"/>'+
+      (seed==='pn' ? '<path d="M520 300 C600 280 700 330 720 440 L520 440 Z" fill="#E2CFC6"/><path d="M0 360 C120 330 260 400 420 380 S640 420 720 400 L720 440 L0 440Z" fill="#DCC3BC"/>' : '<rect x="70" y="40" width="110" height="110" rx="14" fill="#E9D7CF"/><rect x="280" y="250" width="130" height="60" rx="12" fill="#E9D7CF"/>')+
+      r.map(function(d,i){ return '<path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(i===0?16:10)+'" stroke-linecap="round"/>'; }).join('')+
+      '<circle cx="'+(seed==='pn'?560:120)+'" cy="'+(seed==='pn'?120:330)+'" r="50" fill="#E6D3CA"/></svg>';
+  }
+  function render(){
+    var at = D.unidade.atual();
+    document.getElementById('contact').innerHTML = ['pn','vl'].map(function(id){
+      var u = U[id];
+      return '<article class="unit-card rv in'+(at===id?' on':'')+'"><span class="sel">Selecionada</span><div class="map">'+mapa(id)+'<span class="pinx" style="--x:'+(id==='pn'?'46%':'54%')+';--y:'+(id==='pn'?'52%':'48%')+'"><b><img src="img/favicon.png" alt=""></b></span></div>'+
+        '<span class="eyebrow">Unidade</span><h3 style="font-size:40px;margin-top:12px">'+u.nome+'</h3><div class="rate">'+I.star+'<b>'+u.nota+'</b><span class="muted">'+u.avaliacoes+' avaliações no Google</span></div>'+
+        '<ul><li>'+I.pin+'<span>'+u.endereco+'<br>'+u.bairro+'</span></li><li>'+I.clock+'<span>'+u.horario+'<br>Domingo fechado</span></li><li>'+I.phone+'<span>'+u.tel+' <small class="muted">(fictício)</small></span></li></ul>'+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-sm'+(at===id?' btn-gold':'')+'" href="agenda.html?u='+id+'">Agendar aqui</a><button class="btn btn-sm btn-ghost" data-chat>Conversar</button><button class="btn btn-sm btn-ghost" data-rota="'+id+'">Como chegar</button></div></article>';
+    }).join('');
+    document.getElementById('cu').value = at;
+  }
+  render(); document.addEventListener('unidade', render);
+  document.getElementById('contact').addEventListener('click', function(e){
+    var b = e.target.closest('[data-rota]'); if (!b) return; var u = U[b.dataset.rota];
+    D.modal('<span class="eyebrow">Como chegar</span><h3 style="font-size:32px;margin:12px 0 16px">Unidade <em>'+u.nome+'</em></h3><p>'+u.endereco+'<br>'+u.bairro+'</p><ul class="list" style="margin:20px 0"><li><span>Estacionamento</span><b style="font-weight:400">Gratuito no local</b></li><li><span>Referência</span><b style="font-weight:400">'+(b.dataset.rota==='pn'?'Próximo à orla da Ponta Negra':'A duas quadras da Rua Pará')+'</b></li><li><span>Acessibilidade</span><b style="font-weight:400">Térreo e rampa</b></li></ul><p class="muted" style="font-size:13px">Endereço fictício nesta demonstração.</p>');
+  });
+  document.getElementById('fc').addEventListener('submit', function(e){
+    e.preventDefault(); var ok = true;
+    ['cn','ce'].forEach(function(id){ var el = document.getElementById(id), v = el.value.trim(), good = id==='ce' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : v.length>1; el.closest('.field').classList.toggle('err', !good); if (!good) ok = false; });
+    if (!ok) { D.notify('Preencha nome e e-mail'); return; }
+    e.target.reset(); D.notify('Mensagem recebida! (demonstração, nada foi enviado)');
+  });
+})();
+</script>
+</body>
+</html>
